@@ -38,6 +38,38 @@ ShowStores
         sta curband
         sta markband
         lda state
+        cmp #S_FLASH
+        bne ShowNotFlash
+        lda timer               ; the two captured pits blink
+        and #4
+        beq ShowFlashDone
+        lda sowpos
+        jsr ShowBlank
+        lda #12
+        sec
+        sbc sowpos
+        jsr ShowBlank
+ShowFlashDone
+        rts
+ShowNotFlash
+        cmp #S_OVER
+        bne ShowNotOver
+        lda frames              ; the winner's number blinks, both on a tie
+        and #16
+        beq ShowFlashDone
+        lda #BLANKNUM
+        ldx board+6
+        cpx board+13
+        beq ShowTie
+        bcc ShowTopWon
+        sta dstore+1
+        rts
+ShowTie
+        sta dstore+1
+ShowTopWon
+        sta dstore
+        rts
+ShowNotOver
         cmp #S_PICK
         bne ShowDone
         lda cur
@@ -54,12 +86,28 @@ ShowStores
         lda #1
 ShowCurBand
         sta curband
-        lda land                ; $FF = nowhere; a store gets no square
+        lda land                ; $FF = nowhere
         bmi ShowDone
-        cmp #6
-        beq ShowDone
+        cmp #6                  ; into a store: its number runs through the colors instead
+        bne ShowNotYours
+        lda markcolor
+        sta cstore+1
+        rts
+ShowNotYours
         cmp #13
-        beq ShowDone
+        bne ShowSquare
+        lda markcolor
+        sta cstore
+        rts
+ShowSquare
+        ldx landcap             ; a capture makes the square blink
+        beq ShowSteady
+        tax
+        lda frames
+        and #8
+        bne ShowDone
+        txa
+ShowSteady
         ldx #2
         cmp #6
         bcc ShowMark
@@ -79,4 +127,22 @@ ShowMark
         adc #42
         sta markx
 ShowDone
+        rts
+
+; blank the pit A on screen
+ShowBlank
+        cmp #6
+        bcs ShowBlankTop
+        adc #6                  ; bottom row
+        bne ShowBlankSet
+ShowBlankTop
+        sec
+        sbc #12
+        eor #$FF
+        clc
+        adc #1
+ShowBlankSet
+        tax
+        lda #BLANKNUM
+        sta disp,x
         rts

@@ -16,6 +16,14 @@ R_EMPTYCAP = 2
 R_NOEXTRA  = 4
 R_EMPTIER  = 8
 
+SFX_TICK    = 1         ; bank 0 sets sfx and sfxtime, bank 1 plays them
+SFX_BANK    = 2
+SFX_EXTRA   = 3
+SFX_CAPTURE = 4
+SFX_WIN     = 5
+SFX_LOSE    = 6
+SFX_TIE     = 7
+
 BLANKNUM = 73           ; a count that draws nothing
 CPU_HUE  = $40          ; red
 YOUR_HUE = $C0          ; green
@@ -131,6 +139,7 @@ WaitPic lda INTIM
         lda #37
         sta TIM64T
         jsr CallGame            ; one step of the game
+        jsr SoundStep
         inc frames
 WaitOS  lda INTIM
         bne WaitOS
@@ -139,6 +148,7 @@ WaitOS  lda INTIM
 
         include "kernel.asm"
         include "show.asm"
+        include "sound.asm"
         include "tables.asm"
 
         org $1FD0

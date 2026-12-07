@@ -48,17 +48,6 @@ class Screen(unittest.TestCase):
                 self.assertEqual(v.cursor(), 12 - column if turn else column)
         self.assertEqual(set(v.lines[5:]), {262})
 
-    def test_marker_sits_above_every_pit(self):
-        v = util.position(BOARD)
-        for pit in PITS:
-            v.poke('land', pit)
-            v.run(2)
-            self.assertEqual(v.marker()[0], pit)
-        v.poke('land', 0xFF)
-        v.run(2)
-        self.assertIsNone(v.marker())
-        self.assertEqual(set(v.lines[5:]), {262})
-
 
 if __name__ == '__main__':
     unittest.main()

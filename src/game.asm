@@ -23,7 +23,8 @@ NoReset
         lda state
         cmp #S_PICK
         bne NotPick
-        jmp PickStep
+        jsr PickStep
+        jmp Preview
 NotPick
         cmp #S_SOW
         bne NotSow
@@ -103,7 +104,8 @@ EnterPick
         lda #S_PICK
         sta state
         jsr ReadInput           ; a button already down does not count as a press
-        jmp FixCursor
+        jsr FixCursor
+        jmp Preview
 
 ToMenu
         lda #S_MENU
@@ -196,7 +198,9 @@ ReadInput
         lda SWCHA               ; joystick 1 in bits 4-7, joystick 2 in bits 0-3, low = pushed
         ldx INPT4
         ldy state
-        beq InputOne            ; the menu listens to joystick 1
+        beq InputOne            ; the menu and a finished game listen to joystick 1
+        cpy #S_OVER
+        beq InputOne
         ldy turn
         beq InputOne
         bit SWCHB               ; N = right difficulty A = two players

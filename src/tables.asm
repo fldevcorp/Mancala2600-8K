@@ -1,5 +1,4 @@
 ; made by tools/gentables.py; do not edit
-        align 256
 PebRow0
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$18,$C3
         .byte $DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB
@@ -24,7 +23,6 @@ PebRow2
         .byte $DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB
         .byte $DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB
         .byte $DB,$00
-        align 256
 PebRow3
         .byte $00,$18,$C3,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB
         .byte $DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB
@@ -33,7 +31,6 @@ PebRow3
         .byte $DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB
         .byte $DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB,$DB
         .byte $DB,$00
-        align 256
 NumRow0
         .byte $08,$08,$1C,$1C,$14,$1C,$1C,$1C,$1C,$1C,$4E,$44
         .byte $4E,$4E,$4A,$4E,$4E,$4E,$4E,$4E,$EE,$E4,$EE,$EE
@@ -58,7 +55,6 @@ NumRow2
         .byte $EE,$EE,$EA,$E4,$EE,$EE,$EE,$EE,$EE,$E2,$EE,$EE
         .byte $EA,$E4,$EE,$EE,$EE,$EE,$EE,$E2,$EE,$EE,$2A,$24
         .byte $2E,$00
-        align 256
 NumRow3
         .byte $00,$08,$10,$04,$04,$04,$14,$04,$14,$04,$4A,$44
         .byte $48,$42,$42,$42,$4A,$42,$4A,$42,$8A,$84,$88,$82
@@ -75,7 +71,6 @@ NumRow4
         .byte $2E,$2E,$EE,$EE,$EE,$EE,$E2,$EE,$EE,$E2,$EE,$EE
         .byte $EE,$EE,$EE,$EE,$E2,$EE,$EE,$E2,$EE,$EE,$2E,$2E
         .byte $2E,$00
-        align 256
 StoreRow0
         .byte $EE,$E4,$EE,$EE,$EA,$EE,$EE,$EE,$EE,$EE,$4E,$44
         .byte $4E,$4E,$4A,$4E,$4E,$4E,$4E,$4E,$EE,$E4,$EE,$EE
@@ -100,7 +95,6 @@ StoreRow2
         .byte $EE,$EE,$EA,$E4,$EE,$EE,$EE,$EE,$EE,$E2,$EE,$EE
         .byte $EA,$E4,$EE,$EE,$EE,$EE,$EE,$E2,$EE,$EE,$2A,$24
         .byte $2E,$00
-        align 256
 StoreRow3
         .byte $AA,$A4,$A8,$A2,$A2,$A2,$AA,$A2,$AA,$A2,$4A,$44
         .byte $48,$42,$42,$42,$4A,$42,$4A,$42,$8A,$84,$88,$82

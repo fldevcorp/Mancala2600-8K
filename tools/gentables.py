@@ -31,15 +31,12 @@ def table(name, values):
 
 
 def main():
-    out = ['; made by tools/gentables.py; do not edit\n        align 256\n']
+    # not page aligned: the screen routine has the few spare cycles a page crossing costs
+    out = ['; made by tools/gentables.py; do not edit\n']
     for r in range(4):
-        if r == 3:
-            out.append('        align 256\n')
         out.append(table(f'PebRow{r}', [pebbles(n, r) for n in COUNTS] + [0]))
     for name, picture in (('NumRow', number), ('StoreRow', two)):
         for r in range(5):
-            if r in (0, 3):
-                out.append('        align 256\n')
             out.append(table(f'{name}{r}', [picture(n, r) for n in COUNTS] + [0]))
     Path(__file__).resolve().parent.parent.joinpath('src', 'tables.asm').write_text(''.join(out))
 
