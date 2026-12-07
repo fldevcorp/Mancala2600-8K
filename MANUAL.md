@@ -8,12 +8,14 @@
 
 ## Starting
 The menu shows the **game number** (top left) and the board as that game starts.
-- Game Select, or joystick left/right: change the number (1-32).
+- Game Select, or joystick left/right: change the number (1-64).
+- Joystick up/down: jump 8 at a time (the next or previous stone count).
+- **Games 1-32** are against the computer. **Games 33-64** are the same games for two players.
 - Fire: play.
 
 ## Playing
 - Joystick left/right moves the yellow bar to a pit with stones. Fire sows it.
-- The small rainbow square shows where your **last stone** will land.
+- With hints on (right difficulty **B**), the small rainbow square shows where your **last stone** will land.
   - It **blinks** when the move would capture.
   - When the last stone would land in a store, that store's number turns rainbow instead.
 - Stones go one at a time to the right along your row, into your store, then along the other row.
@@ -27,11 +29,13 @@ The menu shows the **game number** (top left) and the board as that game starts.
 | Game Reset | restarts the current game; on the menu, starts the shown game |
 | Game Select | back to the menu |
 | Left difficulty | **B** easy, **A** hard |
-| Right difficulty | **B** one player, **A** two players |
+| Right difficulty | **B** hints on, **A** no hints: count it yourself |
 
 With two players, player 2 uses the right joystick port and plays the top row.
 
 ## Game matrix
+For two players, add 32 to the number.
+
 | Rule set | Capture | Extra turn | Leftovers go to | 4 stones | 3 stones | 5 stones | 6 stones |
 |---|---|---|---|---|---|---|---|
 | Classic | standard | yes | owner | 1 | 9 | 17 | 25 |

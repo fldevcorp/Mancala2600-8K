@@ -71,27 +71,24 @@ class Players(unittest.TestCase):
         v.press('p2fire')
         self.assertEqual((v.peek('state'), v.peek('board', 11)), (S_SOW, 0))
 
-    def test_computer_takes_over_when_switched_to_one_player(self):
-        v = util.position([4] * 14, turn=1, two=True)
-        v.run(10)
-        self.assertEqual(v.peek('state'), S_PICK)
-        v.hard_right = False
-        v.run(3)
-        self.assertEqual(v.peek('state'), S_CPU)
-        states = set()
-        for _ in range(60):
-            v.run(1)
-            states.add(v.peek('state'))
-        self.assertIn(S_SOW, states)            # it moved
+    def test_the_game_number_sets_the_players_not_the_switch(self):
+        for game, state in ((32, S_CPU), (33, S_PICK)):
+            for switch in (False, True):
+                v = util.position([4] * 14, turn=1, game=game)
+                v.hard_right = switch
+                v.run(4)
+                self.assertEqual(v.peek('state'), state, (game, switch))
 
-    def test_switching_to_two_players_during_the_computers_turn(self):
-        board = b(YOURS, (0, 0, 0, 0, 5, 0))
-        v = util.position(board, turn=1)
-        v.run(5)
-        self.assertEqual(v.peek('state'), S_CPU)
-        v.hard_right = True
-        v.run(120)                                          # the computer still moves
-        self.assertEqual((v.peek('state'), v.peek('turn'), v.peek('board', 11)), (S_PICK, 0, 0))
+    def test_the_turn_passes_to_a_person_or_the_computer_by_game_number(self):
+        for game, state in ((1, S_CPU), (33, S_PICK)):
+            v = util.position([4] * 14, game=game)
+            v.press('fire')
+            for _ in range(200):
+                if v.peek('turn') == 1 and v.peek('state') != S_SOW:
+                    break
+                v.poke('timer', 1)
+                v.run(1)
+            self.assertEqual((v.peek('turn'), v.peek('state')), (1, state), game)
 
     def test_whole_game_against_the_computer_ends(self):
         v = util.start(game=1)

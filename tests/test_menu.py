@@ -28,27 +28,34 @@ class Menu(unittest.TestCase):
 
     def test_select_and_stick_step_and_wrap(self):
         v = menu()
-        for button, number in (('select', 2), ('right', 3), ('left', 2), ('left', 1), ('left', 32),
+        for button, number in (('select', 2), ('right', 3), ('left', 2), ('left', 1), ('left', 64),
                                ('select', 1)):
+            v.press(button)
+            self.assertEqual(v.store(13)[0], number, button)
+
+    def test_stick_up_and_down_jump_by_eight(self):
+        v = menu()
+        for button, number in (('up', 9), ('up', 17), ('up', 25), ('up', 33), ('down', 25),
+                               ('down', 17), ('down', 9), ('down', 1), ('down', 57), ('up', 1)):
             v.press(button)
             self.assertEqual(v.store(13)[0], number, button)
 
     def test_preview_follows_the_stone_count(self):
         v = menu()
-        for game, stones in ((9, 3), (17, 5), (32, 6)):
+        for game, stones in ((9, 3), (17, 5), (32, 6), (33, 4), (41, 3), (64, 6)):
             v.poke('game', game - 1)
             v.run(2)
             self.assertEqual(ram_board(v), board_of(stones))
             self.assertEqual((v.store(13)[0], v.pit(0)[1]), (game, stones))
 
-    def test_all_32_games_start_correctly(self):
-        for n in range(32):
+    def test_all_64_games_start_correctly(self):
+        for n in range(64):
             v = menu()
             v.poke('game', n)
             v.press('fire')
             self.assertEqual((v.peek('state'), v.peek('rules'), v.peek('turn'), v.peek('game')),
                              (S_PICK, RULES[n & 7], 0, n), n)
-            self.assertEqual(ram_board(v), board_of(STONES[n >> 3]), n)
+            self.assertEqual(ram_board(v), board_of(STONES[(n >> 3) & 3]), n)
             self.assertEqual((v.cursor(), v.store(6)[0], v.store(13)[0]), (0, 0, 0), n)
 
     def test_reset_starts_the_shown_game_from_the_menu(self):

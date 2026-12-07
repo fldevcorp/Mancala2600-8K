@@ -109,6 +109,7 @@ class VCS:
             return v - ticks if ticks <= v else (0xFF - (t - v * step - 1)) & 0xFF
         if r == 0:                      # SWCHA, both joysticks, active low
             bits = {'right': 0x80, 'left': 0x40, 'p2right': 0x08, 'p2left': 0x04,
+                    'up': 0x10, 'down': 0x20,
                     'pfire0': 0x80, 'pfire1': 0x40}     # paddle buttons share the wires
             down = 0
             for k, m in bits.items():

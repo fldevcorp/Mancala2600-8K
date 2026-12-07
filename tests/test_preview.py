@@ -80,6 +80,29 @@ class Preview(unittest.TestCase):
         v.run(2)
         self.assertGreaterEqual(len({m[1] for m in markers(v, 16)}), 8)
 
+    def test_right_difficulty_a_hides_every_hint(self):
+        into_store = [4] * 14
+        into_store[5] = 1
+        for board, cur in (([4] * 14, 0), (CAPTURE, 0), (into_store, 5)):
+            v = util.position(board, two=True)
+            v.poke('cur', cur)
+            v.hard_right = True
+            v.run(2)
+            colors = set()
+            for _ in range(32):
+                v.run(1)
+                self.assertIsNone(v.marker(), board)
+                colors.add((v.store(6)[1], v.store(13)[1]))
+            self.assertEqual(len(colors), 1, board)     # no store number runs through colors
+            self.assertEqual(v.cursor(), cur)           # the cursor stays
+            v.hard_right = False                        # and the hint comes straight back
+            v.run(2)
+            shown = set()
+            for _ in range(16):
+                v.run(1)
+                shown.add((v.marker(), v.store(6)[1]))
+            self.assertGreater(len(shown), 1, board)
+
     def test_no_square_while_sowing_computer_or_over(self):
         for state in (S_SOW, S_CPU, S_OVER):
             v = util.position([4] * 14)
@@ -149,7 +172,7 @@ class Signals(unittest.TestCase):
             self.assertEqual(v.peek('state'), S_OVER)
             v.run(30)
             v.press('fire')                 # joystick 1 restarts, whoever moved last
-            self.assertEqual((v.peek('state'), v.peek('game'), v.peek('board')), (S_PICK, 10, 3))
+            self.assertEqual((v.peek('state'), v.peek('game'), v.peek('board')), (S_PICK, 42 if two else 10, 3))
 
 
 if __name__ == '__main__':

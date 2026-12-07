@@ -25,10 +25,10 @@ def main(seed=1, actions=3000):
         state = v.peek('state')
         roll = rng.random()
         side = v.peek('turn')
-        two = v.hard_right
+        two = v.peek('game') >= 32
         stick = ('p2' if two and side == 1 and state not in (S_MENU, S_OVER) else '')
         if state == S_MENU:
-            v.poke('game', rng.randrange(32))
+            v.poke('game', rng.randrange(64))
             v.run(1)
             button = 'fire'
         elif state == S_OVER and roll < 0.7:
@@ -72,7 +72,7 @@ def main(seed=1, actions=3000):
             elif after in (S_PICK, S_CPU):
                 settled = board
             if after != S_MENU:
-                total = 12 * STONES[v.peek('game') >> 3]
+                total = 12 * STONES[(v.peek('game') >> 3) & 3]
                 # in S_SOW the hand holds the rest; elsewhere `hand` is zero
                 if sum(board) + (v.peek('hand') if after == S_SOW else 0) != total:
                     fail(f'stones lost or made: {sum(board)} + {v.peek("hand")} != {total}')

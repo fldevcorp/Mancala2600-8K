@@ -10,8 +10,9 @@ STONES = (4, 3, 5, 6)
 
 def position(board, turn=0, game=1, two=False, hard=False):
     """A console waiting for `turn` to choose, with this board and game number."""
+    game += 32 if two else 0            # games 33-64 are the two player ones
     v = VCS()
-    v.hard_right, v.hard_left = two, hard
+    v.hard_left = hard
     v.run(5)
     v.poke('state', S_PICK)
     v.poke('game', game - 1)
@@ -28,8 +29,9 @@ def position(board, turn=0, game=1, two=False, hard=False):
 def start(game=1, two=False, hard=False):
     """From power on, through the menu, into game number `game`."""
     v = VCS()
-    v.hard_right, v.hard_left = two, hard
+    v.hard_left = hard
     v.run(5)
+    game += 32 if two else 0
     for _ in range(game - 1):
         v.press('select')
     v.press('fire')

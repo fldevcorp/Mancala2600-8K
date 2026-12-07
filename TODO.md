@@ -7,6 +7,8 @@
 - [x] Final review of the build (2026-12-07): fixed Reset doing nothing on the menu
 - [x] Paddle removed, joystick only (owner, 2026-12-07: "the paddles are annoying"). To bring it
       back, start from commits f5bd2b8 and 8187bfe.
+- [x] Two players chosen by game number (33-64), right difficulty hides the hints, up/down jumps
+      by 8 on the menu (owner, 2026-12-07)
 - [ ] Owner play-test
 
 ## Later

@@ -5,6 +5,9 @@ PAD_RIGHT  = $02
 PAD_FIRE   = $04
 PAD_SELECT = $08
 PAD_RESET  = $10
+PAD_UP     = $20
+PAD_DOWN   = $40
+TWO_PLAYERS = 32        ; games 33-64 (game = 32-63) are for two people
 
 Logic
         jsr ReadInput
@@ -23,10 +26,11 @@ NoReset
         lda state
         cmp #S_PICK
         bne NotPick
-        lda turn                ; player 2's seat was just given to the computer?
+        lda turn                ; the computer's turn in a one player game
         beq PickPerson
-        bit SWCHB
-        bmi PickPerson
+        lda game
+        cmp #TWO_PLAYERS
+        bcs PickPerson
         jmp AiStart
 PickPerson
         jsr PickStep
@@ -69,8 +73,24 @@ MenuNoUp
         beq MenuNoDown
         dec game
 MenuNoDown
+        lda newpad              ; up/down jump by 8: the next or previous stone count
+        and #PAD_UP
+        beq MenuNoJumpUp
         lda game
-        and #31
+        clc
+        adc #8
+        sta game
+MenuNoJumpUp
+        lda newpad
+        and #PAD_DOWN
+        beq MenuNoJumpDown
+        lda game
+        sec
+        sbc #8
+        sta game
+MenuNoJumpDown
+        lda game
+        and #63
         sta game
         lda newpad
         and #PAD_FIRE|PAD_RESET
@@ -83,6 +103,7 @@ FillBoard
         lsr
         lsr
         lsr
+        and #3
         tax
         lda StoneTable,x
         ldx #13
@@ -213,8 +234,9 @@ ReadInput
         beq InputOne
         ldy turn
         beq InputOne
-        bit SWCHB               ; N = right difficulty A = two players
-        bpl InputOne
+        ldy game
+        cpy #TWO_PLAYERS
+        bcc InputOne
         asl
         asl
         asl
@@ -231,6 +253,20 @@ InputNoRight
         bcc InputNoLeft
         iny                     ; PAD_LEFT = 1
 InputNoLeft
+        asl
+        bcc InputNoDown
+        pha
+        tya
+        ora #PAD_DOWN
+        tay
+        pla
+InputNoDown
+        asl
+        bcc InputNoUp
+        tya
+        ora #PAD_UP
+        tay
+InputNoUp
         txa
         bmi InputNoFire
         tya

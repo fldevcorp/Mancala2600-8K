@@ -238,6 +238,8 @@ Preview
         lda state
         cmp #S_PICK
         bne PreviewDone
+        bit SWCHB               ; N = right difficulty A = no hints
+        bmi PreviewNone
         jsr CurPit
         lda board,x
         beq PreviewNone
@@ -328,8 +330,9 @@ MoveDone
 NextTurn
         lda turn
         beq NextPick
-        bit SWCHB               ; N = two players
-        bmi NextPick
+        lda game
+        cmp #TWO_PLAYERS
+        bcs NextPick
         jmp AiStart
 NextPick
         jmp EnterPick

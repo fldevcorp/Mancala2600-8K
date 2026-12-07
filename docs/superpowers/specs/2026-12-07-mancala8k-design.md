@@ -14,7 +14,7 @@ that is cheap.
 - A board that looks like Mancala: pebbles in pits, exact counts always readable.
 - 32 game variations picked by game number.
 - The player can see what a move will do before making it.
-- Joystick, 1 or 2 players, easy or hard.
+- Joystick, 1 or 2 players (by game number), easy or hard, hints on or off.
 
 ## Non-goals
 Avalanche, fewest-wins, Oware (possible later). PAL. Music. Changes to the first version.
@@ -65,7 +65,7 @@ right). Vertical spacing stays as in the mock-up (owner).
   ends when either side's pits are all empty (checked after each move).
 
 ## Game matrix
-Game Select steps through 1-32 (owner: an Atari-style matrix; the choice of sets is my call).
+Game Select steps through 1-64. Games 33-64 are games 1-32 for two players (owner). The table shows 1-32 (owner: an Atari-style matrix; the choice of sets is my call).
 
 | Rule set | Capture | Extra turn | Leftovers | 4 stones | 3 stones | 5 stones | 6 stones |
 |---|---|---|---|---|---|---|---|
@@ -91,10 +91,10 @@ So `game - 1` gives the rule set (remainder by 8) and the stone count (4, 3, 5, 
 - Power on and Game Select show the menu: the game number where the computer's store sits, and
   the board filled with that game's starting stones. The rules are read from the matrix in the
   manual, as with period cartridges (my call).
-- Game Select or joystick left/right changes the number. Fire starts.
+- Game Select or joystick left/right changes the number, up/down jumps by 8 (owner). Fire starts.
 - Game Reset restarts the current game (on the menu, starts the one shown). Select during a game returns to the menu.
-- Left difficulty: B easy, A hard. Right difficulty: B one player, A two players. Same as the
-  first version.
+- Left difficulty: B easy, A hard. Right difficulty (owner): B hints on, A hides the landing square,
+  the rainbow store number and the capture blink, for both players. It takes effect at once.
 
 ## Controls
 - Joystick: left/right moves between non-empty pits, fire sows.

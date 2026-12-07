@@ -32,7 +32,7 @@ YOUR_HUE = $C0          ; green
         org $80
 ; ---- game state
 board   ds 14           ; 0-5 your pits, 6 your store, 7-12 their pits, 13 their store
-game    ds 1            ; 0-31
+game    ds 1            ; 0-63; 32 and up are two player
 rules   ds 1
 state   ds 1
 turn    ds 1            ; 0 = player 1 (bottom), 1 = player 2 or computer (top)
