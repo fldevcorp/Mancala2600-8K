@@ -9,6 +9,7 @@
       back, start from commits f5bd2b8 and 8187bfe.
 - [x] Two players chosen by game number (33-64), right difficulty hides the hints, up/down jumps
       by 8 on the menu (owner, 2026-12-07)
+- [x] Booklet-style `MANUAL.html` with screenshots and the online play link (2026-12-07)
 - [ ] Owner play-test
 
 ## Later

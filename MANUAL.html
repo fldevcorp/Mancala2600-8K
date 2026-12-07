@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mancala 8K for the Atari 2600 - Instruction Manual</title>
+<style>
+  :root {
+    --paper: #f6efdc;
+    --ink: #2b2118;
+    --muted: #6b5a47;
+    --rule: #cdbf9f;
+    --c1: #d4351c; --c2: #ee7b1a; --c3: #f3b61f; --c4: #5aa02c; --c5: #2a7fb8; --c6: #6a3d9a;
+    --green: #2e8b3d; --red: #c0392b; --blue: #2a6fb8;
+  }
+  * { box-sizing: border-box; }
+  html { background: #3a2f25; }
+  body {
+    margin: 0; padding: 2rem 1rem 4rem;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink); line-height: 1.6; font-size: 18px;
+  }
+  .page {
+    max-width: 820px; margin: 0 auto; background: var(--paper);
+    box-shadow: 0 10px 40px rgba(0,0,0,.5); position: relative;
+  }
+  .stripes { height: 34px; background: linear-gradient(to bottom,
+      var(--c1) 0 16.66%, var(--c2) 0 33.33%, var(--c3) 0 50%,
+      var(--c4) 0 66.66%, var(--c5) 0 83.33%, var(--c6) 0 100%); }
+  .stripes.thin { height: 18px; }
+  header.cover { text-align: center; padding: 3.2rem 2rem 2.6rem; border-bottom: 4px double var(--ink); margin: 0 2.2rem; }
+  header.cover .kicker { letter-spacing: .35em; font: 700 .85rem/1 Helvetica, Arial, sans-serif; text-transform: uppercase; color: var(--muted); }
+  header.cover h1 {
+    font: 900 4.6rem/1 Helvetica, Arial, sans-serif; letter-spacing: .12em; margin: .8rem 0 .4rem;
+    text-transform: uppercase; color: var(--ink);
+    text-shadow: 3px 3px 0 var(--c3), 6px 6px 0 var(--c2), 9px 9px 0 var(--c1);
+  }
+  header.cover .sub { font-size: 1.4rem; font-style: italic; margin: 1.6rem 0 .2rem; }
+  header.cover .small { color: var(--muted); font: .95rem Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  main { padding: 1.5rem 3rem 2rem; }
+  h2 {
+    font: 800 1.6rem/1.2 Helvetica, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+    margin: 2.8rem 0 1rem; padding: .35rem 0 .45rem; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink);
+  }
+  h3 { font: 700 1.1rem Helvetica, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--c1); margin: 1.8rem 0 .4rem; }
+  p { margin: .6rem 0; }
+  ol, ul { padding-left: 1.5rem; }
+  li { margin: .35rem 0; }
+  strong { font-weight: 700; }
+  .green { color: var(--green); font-weight: 700; }
+  .red { color: var(--red); font-weight: 700; }
+  .blue { color: var(--blue); font-weight: 700; }
+  .callout {
+    border: 2px solid var(--ink); background: #fffaf0; padding: .9rem 1.2rem; margin: 1.2rem 0;
+    box-shadow: 5px 5px 0 var(--c3);
+  }
+  .callout b.label { font: 800 .85rem Helvetica, Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; color: var(--c1); display: block; margin-bottom: .2rem; }
+  /* switch panel */
+  .console {
+    display: flex; gap: .5rem; justify-content: space-between; align-items: stretch;
+    background: #3a2d22; padding: .8rem; border-radius: 6px; margin: 1.2rem 0;
+    box-shadow: inset 0 0 0 2px #1d150e;
+  }
+  .console div { flex: 1; text-align: center; background: #5a4633; color: #f6efdc; border-radius: 4px; padding: .55rem .2rem;
+    font: 700 .72rem/1.3 Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .console div i { display: block; margin: .4rem auto 0; width: 34px; height: 12px; background: #1a120b; border-radius: 6px; position: relative; font-style: normal; }
+  .console div i::after { content: ""; position: absolute; top: 1px; left: 2px; width: 14px; height: 10px; background: #c8b28d; border-radius: 4px; }
+  .console div i.r::after { left: 18px; }
+  .console div.na { opacity: .55; }
+  dl.switches { margin: 1rem 0; }
+  dl.switches dt { font: 800 1rem Helvetica, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; margin-top: 1.1rem; }
+  dl.switches dd { margin: .2rem 0 0 0; }
+  /* board */
+  .board-wrap { margin: 1.5rem auto; max-width: 560px; }
+  .board {
+    background: linear-gradient(#8a5a33, #6d431f); border: 3px solid #3d2410; border-radius: 22px;
+    padding: 1rem 1rem .8rem; box-shadow: inset 0 3px 8px rgba(0,0,0,.45), 0 4px 0 #3d2410;
+  }
+  .rowlabel { font: 700 .7rem Helvetica, Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #f6e7c8; text-align: center; margin: .2rem 0; }
+  .pits { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; margin: .3rem 0; }
+  .pit {
+    aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3b2412, #1e1007 70%);
+    box-shadow: inset 0 4px 8px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.15);
+    display: flex; align-items: center; justify-content: center;
+    font: 900 1.6rem Helvetica, Arial, sans-serif; color: #f3b61f;
+  }
+  .gap { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; height: 1.8rem; align-items: center; text-align: center; color: #f3d71f; font-size: 1.3rem; line-height: 1; }
+  .scoreline { text-align: center; margin: .8rem 0 0; font: 900 1.7rem "Courier New", monospace; letter-spacing: .25em; color: #f6efdc;
+    background: #14100c; border-radius: 8px; padding: .3rem 0; }
+  .scoreline span.s { color: #6fe07f; }
+  .scoreline span.c { color: #ff7e6b; }
+  .caption { text-align: center; font-size: .9rem; color: var(--muted); font-style: italic; margin-top: .6rem; }
+  /* path diagram */
+  .path { margin: 1.4rem auto; max-width: 560px; font: 600 .95rem Helvetica, Arial, sans-serif; text-align: center; }
+  .path .lane { display: flex; align-items: center; gap: .5rem; }
+  .path .lane .bar { flex: 1; border-top: 3px solid var(--ink); position: relative; }
+  .path .lane .bar.left::before { content: ""; position: absolute; left: -2px; top: -8px; border: 6px solid transparent; border-right: 10px solid var(--ink); border-left: 0; }
+  .path .lane .bar.right::after { content: ""; position: absolute; right: -2px; top: -8px; border: 6px solid transparent; border-left: 10px solid var(--ink); border-right: 0; }
+  .path .store { width: 74px; flex: none; border: 2px solid var(--ink); border-radius: 12px; padding: .3rem 0; background: #fffaf0; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+  .path .lane + .lane { margin-top: 1rem; }
+  /* tables */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .98rem; }
+  th { font: 800 .8rem Helvetica, Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; text-align: left; background: var(--ink); color: var(--paper); padding: .5rem .7rem; }
+  td { padding: .5rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(0,0,0,.035); }
+  .hints li::marker { font-weight: 800; color: var(--c1); }
+  .qa dt { font-weight: 700; margin-top: 1rem; }
+  .qa dd { margin: .2rem 0 0 0; }
+  footer { text-align: center; padding: 1.2rem 2rem 1.6rem; color: var(--muted); font: italic .9rem Georgia, serif; }
+  kbd { font: 700 .85em "Courier New", monospace; background: #fffaf0; border: 1px solid var(--ink); border-bottom-width: 3px; border-radius: 4px; padding: 0 .35em; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; padding: 0; } main { padding: 1rem 1.2rem; } header.cover { margin: 0 1rem; }
+    header.cover h1 { font-size: 2.6rem; } .pit { font-size: 1.15rem; }
+  }
+  @media print {
+    html { background: #fff; } body { padding: 0; font-size: 12pt; } .page { box-shadow: none; max-width: none; }
+    h2 { break-after: avoid; } .callout, table, .board-wrap, .path { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  /* 8K additions */
+  a { color: var(--blue); }
+  a.play { display: inline-block; text-decoration: none; background: var(--c1); color: #fffaf0;
+    font: 800 1rem Helvetica, Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+    padding: .7rem 1.4rem; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--c3); margin-top: .8rem; }
+  a.play:hover, a.play:focus { background: var(--ink); }
+  figure.screen { margin: 1.5rem auto; max-width: 560px; }
+  figure.screen img { display: block; width: 100%; height: auto; background: #000; border: 10px solid #1d150e; border-radius: 14px; image-rendering: pixelated; }
+  figure.screen figcaption { text-align: center; font-size: .9rem; color: var(--muted); font-style: italic; margin-top: .6rem; }
+  table.matrix { font-size: .8rem; }
+  table.matrix th, table.matrix td { padding: .4rem .35rem; }
+  .matrix-wrap { overflow-x: auto; }
+  @media print { figure.screen { break-inside: avoid; max-width: 420px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="stripes"></div>
+  <header class="cover">
+    <div class="kicker">Instruction Manual &middot; Game Program</div>
+    <h1>Mancala</h1>
+    <div class="small">8K Edition for the Atari 2600 Video Computer System</div>
+    <p class="sub">One or two players. 64 games in one cartridge.</p>
+    <p><a class="play" href="https://javatari.org/?ROM=https://fldevcorp.com/atari/mancala.bin" target="_blank" rel="noopener">&#9654; Play it in your browser</a></p>
+  </header>
+
+  <main>
+    <h2>Welcome to Mancala</h2>
+    <p>Mancala is one of the oldest games in the world. This cartridge plays <strong>Kalah</strong>, with 32 variations on the rules. Play against the computer or against a friend. The goal is simple: <strong>finish with more stones in your store than your opponent.</strong></p>
+
+    <h2>Getting Started</h2>
+    <ol>
+      <li>Plug a joystick into the <strong>LEFT</strong> controller jack. For two players, plug a second joystick into the <strong>RIGHT</strong> jack.</li>
+      <li>Turn the console on. The menu appears, showing game 1.</li>
+      <li>Choose a game number and press the <strong>fire button</strong>.</li>
+    </ol>
+
+    <figure class="screen">
+      <img src="data:image/png;base64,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" alt="The menu: game number 01 at the top left and a board with four stones in every pit">
+      <figcaption>The menu. The number at the top left is the game; the board shows how it starts.</figcaption>
+    </figure>
+
+    <table>
+      <thead><tr><th>On the menu</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Joystick left / right, or Game Select</td><td>One game down or up (Game Select goes up)</td></tr>
+        <tr><td>Joystick up / down</td><td>Jump 8 games: the next or previous starting stone count</td></tr>
+        <tr><td>Fire button, or Game Reset</td><td>Start the game shown</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Playing in Your Browser</h2>
+    <p><a href="https://javatari.org/?ROM=https://fldevcorp.com/atari/mancala.bin" target="_blank" rel="noopener">javatari.org</a> runs the cartridge in a web page. Use the keyboard:</p>
+    <table>
+      <thead><tr><th>Control</th><th>Key</th></tr></thead>
+      <tbody>
+        <tr><td>Player 1 joystick, fire</td><td>Arrow keys, <kbd>Space</kbd></td></tr>
+        <tr><td>Player 2 joystick, fire</td><td><kbd>T</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> (up, left, down, right), <kbd>A</kbd></td></tr>
+        <tr><td>Game Select / Game Reset</td><td><kbd>F11</kbd> / <kbd>F12</kbd></td></tr>
+        <tr><td>Left / right difficulty</td><td><kbd>F4</kbd> / <kbd>F9</kbd></td></tr>
+      </tbody>
+    </table>
+    <p>The switches under the picture can also be clicked.</p>
+
+    <h2>Console Switches</h2>
+    <div class="console" aria-hidden="true">
+      <div class="na">TV Type<i></i></div>
+      <div>Left<br>Difficulty<i></i></div>
+      <div>Game<br>Reset<i></i></div>
+      <div>Game<br>Select<i></i></div>
+      <div>Right<br>Difficulty<i></i></div>
+    </div>
+    <dl class="switches">
+      <dt>Game Reset</dt>
+      <dd>Starts the current game again, at any time. On the menu, starts the game shown.</dd>
+      <dt>Game Select</dt>
+      <dd>Goes back to the menu. On the menu, moves to the next game.</dd>
+      <dt>Left Difficulty &mdash; how the computer plays</dt>
+      <dd><strong>B</strong> = Easy. It takes an extra turn or a capture whenever it can.<br>
+          <strong>A</strong> = Hard. It also looks at your best reply to each of its moves.</dd>
+      <dt>Right Difficulty &mdash; hints</dt>
+      <dd><strong>B</strong> = Hints on. The game shows where your last stone will land.<br>
+          <strong>A</strong> = No hints. Count it in your head. This applies to both players and takes effect at once.</dd>
+    </dl>
+
+    <h2>The Board</h2>
+    <figure class="screen">
+      <img src="data:image/png;base64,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" alt="A game in progress: red pits on top, green pits below, a yellow bar under one pit and a colored square above the pit where its last stone would land">
+      <figcaption>A game in progress. The yellow bar marks your chosen pit (6 stones). The colored square above shows where the last of them will land.</figcaption>
+    </figure>
+    <ul>
+      <li>The <span class="green">GREEN</span> row is yours (player 1). Your <strong>store</strong> is the large green number at the bottom right.</li>
+      <li>The <span class="red">RED</span> row belongs to the computer or player 2. Their store is the large red number at the top left.</li>
+      <li>Each pit shows its stones as pebbles and as a number. The pile stops growing at 12 pebbles; the number keeps counting.</li>
+      <li>A faint dotted zero is an empty pit.</li>
+    </ul>
+
+    <h2>Playing the Game</h2>
+    <h3>Your Move</h3>
+    <ol>
+      <li>Move the joystick <strong>left</strong> or <strong>right</strong> to slide the yellow bar under one of your pits. It skips empty pits.</li>
+      <li>Press <strong>fire</strong>. The stones are lifted out and dropped <strong>one at a time</strong> into the pits that follow.</li>
+    </ol>
+
+    <h3>How the Stones Travel</h3>
+    <p>Sowing goes counter-clockwise: to the right along your row, into your store, then to the left along the other row.</p>
+    <div class="path" aria-label="The path of the stones around the board">
+      <div class="lane"><div class="store">Their<br>store</div><div class="bar left"></div><span>their row</span><div class="bar left"></div></div>
+      <div class="lane"><div class="bar right"></div><span>your row</span><div class="bar right"></div><div class="store">Your<br>store</div></div>
+    </div>
+    <ul>
+      <li>You never drop a stone in your opponent's store. Sowing skips it.</li>
+      <li>A big pit can go all the way round and keep going.</li>
+      <li>The tick for each stone climbs in pitch as your hand empties.</li>
+    </ul>
+
+    <h3>Extra Turn</h3>
+    <p>If your <strong>last stone lands in your own store</strong>, you go again. (Some games turn this rule off.) Your right-most pit needs exactly 1 stone to reach your store, the next needs 2, and so on up to 6 for your left-most pit.</p>
+
+    <h3>Capture</h3>
+    <p>If your <strong>last stone lands in an empty pit on your own side</strong> and the pit <strong>directly opposite</strong> has stones, you take both into your store. The two pits flash and you hear a chirp. (Some games change or turn off this rule.)</p>
+
+    <h3>Hints</h3>
+    <p>With the right difficulty switch on <strong>B</strong>, the game works out your move before you make it:</p>
+    <ul>
+      <li>A small <strong>rainbow square</strong> appears above the pit where the last stone will land.</li>
+      <li>If that stone will land in a store, the <strong>store number turns rainbow</strong> instead.</li>
+      <li>If the move will capture, the square <strong>blinks</strong>.</li>
+    </ul>
+    <figure class="screen">
+      <img src="data:image/png;base64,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" alt="A game in progress with the green store number shown in a different color because the chosen move ends in the store">
+      <figcaption>The store number has changed color: this pit's last stone lands in your store, for an extra turn.</figcaption>
+    </figure>
+
+    <h3>End of the Game</h3>
+    <p>The game ends when <strong>all six pits on one side are empty</strong>. The stones left on the other side are swept into a store (see the rule table for whose). The winner's store blinks, or both on a tie.</p>
+    <figure class="screen">
+      <img src="data:image/png;base64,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" alt="A finished game: all pits empty, 19 in the red store and 29 in the green store">
+      <figcaption>Game over: 29 to 19.</figcaption>
+    </figure>
+    <p>Press <strong>fire</strong> on the left joystick to play the same game again, or <strong>Game Select</strong> for the menu.</p>
+
+    <h2>The 64 Games</h2>
+    <p><strong>Games 1-32</strong> are against the computer. <strong>Games 33-64</strong> are the same games for two players: add 32.</p>
+    <div class="matrix-wrap"><table class="matrix">
+      <thead><tr><th>Rule set</th><th>Capture</th><th>Extra turn</th><th>Leftovers</th><th>4 stones</th><th>3 stones</th><th>5 stones</th><th>6 stones</th></tr></thead>
+      <tbody>
+        <tr><td>Classic</td><td>standard</td><td>yes</td><td>owner</td><td>1 / 33</td><td>9 / 41</td><td>17 / 49</td><td>25 / 57</td></tr>
+        <tr><td>No capture</td><td>off</td><td>yes</td><td>owner</td><td>2 / 34</td><td>10 / 42</td><td>18 / 50</td><td>26 / 58</td></tr>
+        <tr><td>No extra turn</td><td>standard</td><td>no</td><td>owner</td><td>3 / 35</td><td>11 / 43</td><td>19 / 51</td><td>27 / 59</td></tr>
+        <tr><td>Beginner</td><td>off</td><td>no</td><td>owner</td><td>4 / 36</td><td>12 / 44</td><td>20 / 52</td><td>28 / 60</td></tr>
+        <tr><td>Greedy</td><td>empty too</td><td>yes</td><td>owner</td><td>5 / 37</td><td>13 / 45</td><td>21 / 53</td><td>29 / 61</td></tr>
+        <tr><td>Greedy, no extra turn</td><td>empty too</td><td>no</td><td>owner</td><td>6 / 38</td><td>14 / 46</td><td>22 / 54</td><td>30 / 62</td></tr>
+        <tr><td>Clean sweep</td><td>standard</td><td>yes</td><td>emptier</td><td>7 / 39</td><td>15 / 47</td><td>23 / 55</td><td>31 / 63</td></tr>
+        <tr><td>Wild</td><td>empty too</td><td>yes</td><td>emptier</td><td>8 / 40</td><td>16 / 48</td><td>24 / 56</td><td>32 / 64</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">In each box: one player / two players.</p>
+    <ul>
+      <li><strong>Standard capture:</strong> as described above.</li>
+      <li><strong>Empty too:</strong> your last stone goes to your store even when the opposite pit is empty.</li>
+      <li><strong>Leftovers:</strong> at the end, stones still in pits go to the <strong>owner</strong> of that side, or to the <strong>emptier</strong>, the player whose side ran out.</li>
+    </ul>
+
+    <h2>Two Players</h2>
+    <p>Choose a game from 33 to 64. Player 1 plays the bottom row with the <strong>left joystick</strong>. Player 2 plays the top row with the <strong>right joystick</strong>, and moving it left moves the yellow bar left on the screen. The bar sits with whichever row is to move. Player 2's stones travel to the left along the top row and into the red store.</p>
+
+    <h2>Sounds</h2>
+    <table>
+      <thead><tr><th>Sound</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Tick, climbing as stones run out</td><td>A stone was sown</td></tr>
+        <tr><td>Short rising notes</td><td>A stone went into a store</td></tr>
+        <tr><td>Longer rising run</td><td>Extra turn</td></tr>
+        <tr><td>Chirp while two pits flash</td><td>Capture</td></tr>
+        <tr><td>Victory run</td><td>Game over: player 1 wins</td></tr>
+        <tr><td>Falling low notes</td><td>Game over: the computer or player 2 wins</td></tr>
+        <tr><td>Low hum</td><td>Game over: tie</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Hints for Winning</h2>
+    <ol class="hints">
+      <li><strong>Look for your store first.</strong> A pit with exactly the right count gives you another turn.</li>
+      <li><strong>Mind your right-hand pits.</strong> They are close to the store, so they are easy to land in it.</li>
+      <li><strong>Make empty pits on purpose.</strong> An empty pit across from a big one is a capture waiting to happen.</li>
+      <li><strong>Protect your big pits.</strong> A big pit across from your opponent's empty pit is in danger.</li>
+      <li><strong>Watch the end.</strong> Check who gets the leftovers in your game. Under "emptier", running out first can pay.</li>
+      <li><strong>Ready for more?</strong> Set the left switch to A for a harder opponent, and the right switch to A to play without hints.</li>
+    </ol>
+
+    <h2>Troubleshooting</h2>
+    <dl class="qa">
+      <dt>No rainbow square appears.</dt>
+      <dd>The right difficulty switch is on A. Set it to B.</dd>
+      <dt>The computer plays the top row, but a friend wants to.</dt>
+      <dd>Press Game Select and choose a game from 33 to 64.</dd>
+      <dt>The yellow bar will not stop on a pit.</dt>
+      <dd>Empty pits cannot be played.</dd>
+      <dt>A store number is blinking.</dt>
+      <dd>The game is over. Press fire or Game Select.</dd>
+    </dl>
+  </main>
+
+  <footer>Cartridge program written in 6502 assembly. 8K ROM.</footer>
+  <div class="stripes thin"></div>
+</div>
+</body>
+</html>

@@ -1,7 +1,10 @@
 # Mancala 8K for the Atari 2600
 
 6502 assembly, 8K (F8), NTSC. Kalah with 32 game variations (each for one or two players), shaded pebble graphics, joystick.
-How to play: `MANUAL.md`. Design and plan: `docs/superpowers/`. Status: `TODO.md`.
+How to play: `MANUAL.html` (booklet) or `MANUAL.md`.
+Play online: https://javatari.org/?ROM=https://fldevcorp.com/atari/mancala.bin (upload a new
+`bin\mancala.bin` there after changing the game).
+ Design and plan: `docs/superpowers/`. Status: `TODO.md`.
 The first version (batari Basic, 4K) is in `..\Mancala`.
 
 ## Build, run, test
