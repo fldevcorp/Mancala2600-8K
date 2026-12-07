@@ -42,7 +42,6 @@
         lda #0
         sta GRP0
         sta GRP1
-        jsr Sample
         ENDM
 
         MAC DIGITLINES          ; one number row, two lines tall
@@ -140,7 +139,6 @@ Picture
         sta COLUPF
         lda #0
         sta CTRLPF
-        sta padcnt
         ldy dstore
         ldx #7
         jsr Skip                ; line 7
@@ -155,16 +153,14 @@ Picture
         sta WSYNC               ; line 29
         lda #CPU_HUE
         jsr SetShades
-        sta WSYNC               ; line 30
-        ldx #3
+        ldx #4
         jsr Skip                ; line 33
         ldx #0
         jsr PitRow              ; back on line 90
         sta WSYNC               ; line 91
         lda #YOUR_HUE
         jsr SetShades
-        sta WSYNC               ; line 92
-        ldx #6
+        ldx #7
         jsr Skip                ; line 98
         ldx #6
         jsr PitRow              ; back on line 155
@@ -185,23 +181,11 @@ Picture
         sta PF1
         rts
 
-; X lines down, looking at the paddle on each
+; X lines down
 Skip
-        stx row
-SkipLine
-        jsr Sample
         sta WSYNC
-        dec row
-        bne SkipLine
-        rts
-
-; count this look if the paddle has not charged yet. Changes A and X.
-Sample
-        ldx padsel
-        lda INPT0,x             ; bit 7 = charged
-        bmi SampleDone
-        inc padcnt
-SampleDone
+        dex
+        bne Skip
         rts
 
 ; A = hue -> shades: 0-3 pebble lines, 4 bowl, 5-6 number
@@ -274,7 +258,6 @@ PitRow
         lda #0
         sta ENABL
         sta WSYNC               ; +7
-        jsr Sample
         PEBBLEROW 0             ; +8
         PEBBLEROW 1
         PEBBLEROW 2
@@ -305,15 +288,10 @@ PitRow
         sta WSYNC               ; +33
         PREPNUM 5
         sta WSYNC               ; +34
-        jsr Sample
         sta WSYNC
-        jsr Sample
         sta WSYNC
-        jsr Sample
         sta WSYNC
-        jsr Sample
         sta WSYNC               ; +38
-        jsr Sample
         DIGITLINES 0,5          ; +39
         DIGITLINES 1,5
         DIGITLINES 2,5
@@ -323,9 +301,7 @@ PitRow
         lda #0
         sta GRP0
         sta GRP1
-        jsr Sample
         sta WSYNC               ; +50
-        jsr Sample
         lda #$1E                ; yellow
         sta COLUPF
         lda #$30                ; 8 pixel ball
@@ -341,9 +317,7 @@ PitRow
         sta HMOVE
         sty ENABL
         sta WSYNC
-        jsr Sample
         sta WSYNC
-        jsr Sample
         sta WSYNC               ; +56
         lda #0
         sta ENABL

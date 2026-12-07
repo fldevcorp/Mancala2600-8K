@@ -44,8 +44,6 @@ class VCS:
                     re.finditer(r'^(\S+)\s+([0-9a-f]{4})', Path(sym).read_text(), re.M)}
         self.ram, self.bank = bytearray(128), bank
         self.buttons, self.hard_left, self.hard_right = set(), False, False
-        self.paddle = [None, None]      # scanlines each paddle takes to charge; None = not plugged in
-        self.released = None            # cycle the paddle capacitors were let go
         self.timer = (0, 0, 1)          # value, start cycle, interval
         self.lines, self.frame_start, self.vsync = [], None, False
         self.stack_low = 0xFF           # lowest RAM address a subroutine call has used
@@ -69,11 +67,6 @@ class VCS:
         return self._input(a & 0x0F)
 
     def _input(self, reg):
-        if reg in (0x08, 0x09):         # INPT0/1, the two paddles of the left port
-            lines = self.paddle[reg - 8]
-            charged = (lines is not None and self.released is not None
-                       and self.mpu.processorCycles - self.released >= lines * 76)
-            return 0x80 if charged else 0
         if reg == 0x0C:                 # INPT4, fire button of joystick 1
             return 0 if 'fire' in self.buttons else 0x80
         if reg == 0x0D:                 # INPT5, joystick 2
@@ -94,11 +87,6 @@ class VCS:
         elif a & 0x3F == 0x02:          # WSYNC: the CPU stops until the line ends (see run)
             self.wsync = True
         elif a & 0x3F != 0x00:
-            if a & 0x3F == VBLANK:      # bit 7 holds the paddle capacitors empty
-                if v & 0x80:
-                    self.released = None
-                elif self.released is None:
-                    self.released = self.mpu.processorCycles
             self.written.append((a & 0x3F, v))
         else:                           # VSYNC: a new frame starts on the rising edge
             on = bool(v & 2)
@@ -120,7 +108,7 @@ class VCS:
             ticks = (t + step - 1) // step      # the real timer first counts down right after the write
             return v - ticks if ticks <= v else (0xFF - (t - v * step - 1)) & 0xFF
         if r == 0:                      # SWCHA, both joysticks, active low
-            bits = {'up': 0x10, 'down': 0x20, 'right': 0x80, 'left': 0x40, 'p2right': 0x08, 'p2left': 0x04,
+            bits = {'right': 0x80, 'left': 0x40, 'p2right': 0x08, 'p2left': 0x04,
                     'pfire0': 0x80, 'pfire1': 0x40}     # paddle buttons share the wires
             down = 0
             for k, m in bits.items():

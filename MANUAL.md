@@ -31,12 +31,6 @@ The menu shows the **game number** (top left) and the board as that game starts.
 
 With two players, player 2 uses the right joystick port and plays the top row.
 
-## Paddle
-Plug paddles into the **left** port. **Turn the knob** to wake it, then it picks the pit and its
-button sows. Turn the knob before pressing the button: until then the console cannot tell the
-button from joystick right. With two players, player 2 uses the other paddle of the pair.
-To go back to a joystick, plug it in and press fire.
-
 ## Game matrix
 | Rule set | Capture | Extra turn | Leftovers go to | 4 stones | 3 stones | 5 stones | 6 stones |
 |---|---|---|---|---|---|---|---|

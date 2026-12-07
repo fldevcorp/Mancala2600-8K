@@ -1,6 +1,6 @@
 # Mancala 8K - design
 
-Date: 2026-12-07. Status: waiting for the owner's approval.
+Date: 2026-12-07. Status: approved and built. Changed after the owner's play-test: joystick only.
 
 "Owner" marks what the owner asked for or picked. "My call" marks what was filled in and can be changed.
 
@@ -14,7 +14,7 @@ that is cheap.
 - A board that looks like Mancala: pebbles in pits, exact counts always readable.
 - 32 game variations picked by game number.
 - The player can see what a move will do before making it.
-- Joystick or paddle, 1 or 2 players, easy or hard.
+- Joystick, 1 or 2 players, easy or hard.
 
 ## Non-goals
 Avalanche, fewest-wins, Oware (possible later). PAL. Music. Changes to the first version.
@@ -91,22 +91,15 @@ So `game - 1` gives the rule set (remainder by 8) and the stone count (4, 3, 5, 
 - Power on and Game Select show the menu: the game number where the computer's store sits, and
   the board filled with that game's starting stones. The rules are read from the matrix in the
   manual, as with period cartridges (my call).
-- Game Select or joystick left/right changes the number (the paddle does not). Fire starts.
-- Game Reset restarts the current game. Select during a game returns to the menu.
+- Game Select or joystick left/right changes the number. Fire starts.
+- Game Reset restarts the current game (on the menu, starts the one shown). Select during a game returns to the menu.
 - Left difficulty: B easy, A hard. Right difficulty: B one player, A two players. Same as the
   first version.
 
 ## Controls
 - Joystick: left/right moves between non-empty pits, fire sows.
-- Paddle (owner, if cheap): the knob picks one of the six pits, its button sows. The cursor may
-  rest on an empty pit; the button then does nothing and no landing marker shows.
-  - Detected by itself: a paddle makes its input charge within a frame, a joystick never does.
-  - It has to be told apart because the paddle button is on the same wire as joystick right.
-  - Read once between rows of graphics; six positions need little precision. A little
-    hysteresis stops the cursor flickering between pits.
-  - Paddles go in the left port. With two players, player 2 uses the second paddle of that pair.
-  - Estimate: under 100 bytes. Not yet measured. If it will not fit the screen timing, stop and
-    ask the owner.
+- No paddle (owner, 2026-12-07). It was built as the intent above asked, then removed after the owner
+  tried it.
 
 ## Computer player
 Same strategy as the first version, made aware of the game's rules:

@@ -1,6 +1,6 @@
 """python tests/soak.py [seed] [actions] - plays random games and checks, as it goes: 262 line
 frames, no stones lost, the stack clear of the variables, spare time after game logic, and every
-finished move against the referee. Fire, sticks, paddles, switches, Select and Reset at random."""
+finished move against the referee. Fire, sticks, switches, Select and Reset at random."""
 import random
 import sys
 
@@ -41,16 +41,8 @@ def main(seed=1, actions=3000):
         elif roll < 0.03:
             v.hard_left = not v.hard_left
             button = None
-        elif roll < 0.04:
-            v.paddle = [rng.choice((None, rng.randrange(3, 190))) for _ in range(2)]
-            button = None
         elif state in (S_PICK, S_OVER):
-            if v.peek('padflags') & 0x80:
-                v.paddle[v.peek('padsel')] = rng.randrange(3, 190)
-                v.run(2)
-                button = rng.choice(('pfire0', 'pfire1', 'fire'))
-            else:
-                button = stick + rng.choice(('left', 'right', 'fire', 'fire'))
+            button = stick + rng.choice(('left', 'right', 'fire', 'fire'))
         else:
             button = None
 
