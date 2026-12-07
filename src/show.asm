@@ -1,0 +1,74 @@
+; Decides what the screen shows, from the game state. In vertical blank, just before the picture.
+Show
+        ldx #0
+        ldy #12
+ShowPits
+        lda board,y             ; top row: pit 12 at the left
+        sta disp,x
+        lda board,x
+        sta disp+6,x
+        dey
+        inx
+        cpx #6
+        bne ShowPits
+        lda board+13
+        sta dstore
+        lda board+6
+        sta dstore+1
+        lda #CPU_HUE+$0A
+        sta cstore
+        lda #YOUR_HUE+$0A
+        sta cstore+1
+        lda frames              ; the landing square runs through the colors
+        asl
+        asl
+        asl
+        asl
+        ora #$0E
+        sta markcolor
+        lda #0
+        sta curband
+        sta markband
+        lda state
+        cmp #S_PICK
+        bne ShowDone
+        lda cur
+        asl
+        asl
+        asl
+        asl
+        clc
+        adc #40
+        sta curx
+        lda #2
+        ldx turn
+        beq ShowCurBand
+        lda #1
+ShowCurBand
+        sta curband
+        lda land                ; $FF = nowhere; a store gets no square
+        bmi ShowDone
+        cmp #6
+        beq ShowDone
+        cmp #13
+        beq ShowDone
+        ldx #2
+        cmp #6
+        bcc ShowMark
+        sec                     ; top row: column = 12 - pit
+        sbc #12
+        eor #$FF
+        clc
+        adc #1
+        ldx #1
+ShowMark
+        stx markband
+        asl
+        asl
+        asl
+        asl
+        clc
+        adc #42
+        sta markx
+ShowDone
+        rts
