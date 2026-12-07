@@ -23,9 +23,19 @@ NoReset
         lda state
         cmp #S_PICK
         bne NotPick
+        lda turn                ; player 2's seat was just given to the computer?
+        beq PickPerson
+        bit SWCHB
+        bmi PickPerson
+        jmp AiStart
+PickPerson
         jsr PickStep
         jmp Preview
 NotPick
+        cmp #S_CPU
+        bne NotCpu
+        jmp AiStep
+NotCpu
         cmp #S_SOW
         bne NotSow
         jmp SowWait

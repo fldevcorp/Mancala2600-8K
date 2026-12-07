@@ -39,7 +39,7 @@ class Screen(unittest.TestCase):
         self.assertEqual((v.store(6)[0], v.store(13)[0]), (72, 10))
 
     def test_cursor_sits_under_every_pit(self):
-        v = util.position(BOARD)
+        v = util.position(BOARD, two=True)
         for turn in (0, 1):
             v.poke('turn', turn)
             for column in range(6):

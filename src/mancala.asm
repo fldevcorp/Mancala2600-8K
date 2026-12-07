@@ -51,6 +51,9 @@ padflags ds 1
 frames  ds 1
 rand    ds 1
 rand16  ds 1
+aiidx   ds 1            ; computer: pit being looked at, best so far and its score
+aibest  ds 1
+aiscore ds 1
 ; ---- the picture: written by Show, read by the screen routine
 disp    ds 12           ; counts, top row left to right then bottom row
 dstore  ds 2            ; top and bottom store
@@ -74,6 +77,7 @@ vars_end
 
         include "game.asm"
         include "rules.asm"
+        include "ai.asm"
 
 ; the same bytes at the same place in both halves: switching banks carries on in the other one
         org $0FD0

@@ -330,11 +330,7 @@ NextTurn
         beq NextPick
         bit SWCHB               ; N = two players
         bmi NextPick
-        lda #S_CPU
-        sta state
-        lda #AI_DELAY
-        sta timer
-        rts
+        jmp AiStart
 NextPick
         jmp EnterPick
 
