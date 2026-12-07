@@ -15,6 +15,14 @@ ShowPits
         sta dstore
         lda board+6
         sta dstore+1
+        lda state
+        bne ShowStores
+        ldx game                ; the menu: game number at the top, nothing below
+        inx
+        stx dstore
+        lda #BLANKNUM
+        sta dstore+1
+ShowStores
         lda #CPU_HUE+$0A
         sta cstore
         lda #YOUR_HUE+$0A

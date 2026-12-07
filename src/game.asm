@@ -1,3 +1,238 @@
 ; One step of the game, once a frame, in overscan. First 4K.
+
+PAD_LEFT   = $01
+PAD_RIGHT  = $02
+PAD_FIRE   = $04
+PAD_SELECT = $08
+PAD_RESET  = $10
+
 Logic
+        jsr ReadInput
+        lda state
+        beq Menu                ; S_MENU = 0
+        lda newpad
+        and #PAD_SELECT
+        beq NoSelect
+        jmp ToMenu
+NoSelect
+        lda newpad
+        and #PAD_RESET
+        beq NoReset
+        jmp NewGame
+NoReset
+        lda state
+        cmp #S_PICK
+        beq PickStep
+        rts
+
+Menu
+        jsr Random              ; so that every game starts differently
+        lda newpad
+        and #PAD_RIGHT|PAD_SELECT
+        beq MenuNoUp
+        inc game
+MenuNoUp
+        lda newpad
+        and #PAD_LEFT
+        beq MenuNoDown
+        dec game
+MenuNoDown
+        lda game
+        and #31
+        sta game
+        lda newpad
+        and #PAD_FIRE
+        bne NewGame
+        ; falls through: the board shows this game's starting stones
+
+; the board as this game starts
+FillBoard
+        lda game
+        lsr
+        lsr
+        lsr
+        tax
+        lda StoneTable,x
+        ldx #13
+FillLoop
+        sta board,x
+        dex
+        bpl FillLoop
+        lda #0
+        sta board+6
+        sta board+13
+        rts
+
+NewGame
+        jsr FillBoard
+        lda game
+        and #7
+        tax
+        lda RuleTable,x
+        sta rules
+        lda #0
+        sta turn
+        sta cur
+        sta sfx
+        sta sfxtime
+        ; falls through
+
+; the side in `turn` gets to choose
+EnterPick
+        lda #S_PICK
+        sta state
+        jsr ReadInput           ; a button already down does not count as a press
+        jmp FixCursor
+
+ToMenu
+        lda #S_MENU
+        sta state
+        sta sfx
+        sta sfxtime
+        jmp FillBoard
+
+StoneTable      .byte 4,3,5,6
+RuleTable       .byte 0, R_NOCAP, R_NOEXTRA, R_NOCAP|R_NOEXTRA
+                .byte R_EMPTYCAP, R_EMPTYCAP|R_NOEXTRA, R_EMPTIER, R_EMPTYCAP|R_EMPTIER
+
+; a person is choosing: left/right moves to the next pit that has stones
+PickStep
+        lda newpad
+        and #PAD_LEFT
+        beq PickNotLeft
+        ldy #$FF                ; left wins if both
+        bne PickMove
+PickNotLeft
+        lda newpad
+        and #PAD_RIGHT
+        beq PickDone
+        ldy #1
+PickMove
+        sty timer               ; the step
+        ldy #6
+PickNext
+        lda cur
+        clc
+        adc timer
+        bpl PickNoWrapLow
+        lda #5
+PickNoWrapLow
+        cmp #6
+        bcc PickStore
+        lda #0
+PickStore
+        sta cur
+        jsr CurPit
+        lda board,x
+        bne PickDone
+        dey
+        bne PickNext
+PickDone
+        rts
+
+; X = board pit under the cursor
+CurPit
+        ldx cur
+        lda turn
+        beq CurPitDone
+        lda #12
+        sec
+        sbc cur
+        tax
+CurPitDone
+        rts
+
+; keep the cursor on a pit with stones: if it is on an empty one, take the leftmost
+FixCursor
+        jsr CurPit
+        lda board,x
+        bne FixDone
+        sta cur                 ; A = 0
+FixLoop
+        jsr CurPit
+        lda board,x
+        bne FixDone
+        inc cur
+        lda cur
+        cmp #6
+        bcc FixLoop
+        lda #0
+        sta cur
+FixDone
+        rts
+
+; pad = buttons down for the side to move, newpad = pressed since last frame
+ReadInput
+        lda SWCHA               ; joystick 1 in bits 4-7, joystick 2 in bits 0-3, low = pushed
+        ldx INPT4
+        ldy state
+        beq InputOne            ; the menu listens to joystick 1
+        ldy turn
+        beq InputOne
+        bit SWCHB               ; N = right difficulty A = two players
+        bpl InputOne
+        asl
+        asl
+        asl
+        asl
+        ldx INPT5
+InputOne
+        eor #$FF                ; now bit 7 = right, bit 6 = left, high = pushed
+        ldy #0
+        asl
+        bcc InputNoRight
+        ldy #PAD_RIGHT
+InputNoRight
+        asl
+        bcc InputNoLeft
+        iny                     ; PAD_LEFT = 1
+InputNoLeft
+        txa
+        bmi InputNoFire
+        tya
+        ora #PAD_FIRE
+        tay
+InputNoFire
+        lda SWCHB
+        lsr                     ; carry = Reset, low = pressed
+        bcs InputNoReset
+        tax
+        tya
+        ora #PAD_RESET
+        tay
+        txa
+InputNoReset
+        lsr                     ; carry = Select
+        bcs InputNoSelect
+        tya
+        ora #PAD_SELECT
+        tay
+InputNoSelect
+        sty pad
+        lda prevpad
+        eor #$FF
+        and pad
+        sta newpad
+        lda pad
+        sta prevpad
+        rts
+
+; 16 bit xorshift. A = next number. Zero would stick, so it is replaced.
+Random
+        lda rand
+        ora rand16
+        bne RandomStep
+        inc rand
+RandomStep
+        lda rand16
+        lsr
+        lda rand
+        ror
+        eor rand16
+        sta rand16
+        ror
+        eor rand
+        sta rand
+        eor rand16
+        sta rand16
         rts
