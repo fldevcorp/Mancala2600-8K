@@ -22,7 +22,28 @@ NoSelect
 NoReset
         lda state
         cmp #S_PICK
-        beq PickStep
+        bne NotPick
+        jmp PickStep
+NotPick
+        cmp #S_SOW
+        bne NotSow
+        jmp SowWait
+NotSow
+        cmp #S_FLASH
+        bne NotFlash
+        jmp FlashWait
+NotFlash
+        cmp #S_OVER
+        beq OverStep
+        rts
+
+; the finished board stays until a new press of fire
+OverStep
+        lda newpad
+        and #PAD_FIRE
+        beq OverDone
+        jmp NewGame
+OverDone
         rts
 
 Menu
@@ -105,7 +126,7 @@ PickStep
 PickNotLeft
         lda newpad
         and #PAD_RIGHT
-        beq PickDone
+        beq PickFire
         ldy #1
 PickMove
         sty timer               ; the step
@@ -129,6 +150,15 @@ PickStore
         bne PickNext
 PickDone
         rts
+
+PickFire
+        lda newpad
+        and #PAD_FIRE
+        beq PickDone
+        jsr CurPit
+        lda board,x
+        beq PickDone
+        jmp StartSow
 
 ; X = board pit under the cursor
 CurPit

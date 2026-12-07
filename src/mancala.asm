@@ -65,6 +65,7 @@ vars_end
         .byte 0                 ; anchors the file
 
         include "game.asm"
+        include "rules.asm"
 
 ; the same bytes at the same place in both halves: switching banks carries on in the other one
         org $0FD0
