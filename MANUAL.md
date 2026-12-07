@@ -24,7 +24,7 @@ The menu shows the **game number** (top left) and the board as that game starts.
 ## Console
 | Control | Does |
 |---|---|
-| Game Reset | restarts the current game |
+| Game Reset | restarts the current game; on the menu, starts the shown game |
 | Game Select | back to the menu |
 | Left difficulty | **B** easy, **A** hard |
 | Right difficulty | **B** one player, **A** two players |

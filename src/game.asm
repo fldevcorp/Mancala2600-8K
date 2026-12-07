@@ -74,7 +74,7 @@ MenuNoDown
         and #31
         sta game
         lda newpad
-        and #PAD_FIRE
+        and #PAD_FIRE|PAD_RESET
         bne NewGame
         ; falls through: the board shows this game's starting stones
 
@@ -382,4 +382,4 @@ PadZoneNext
         bne PadZoneNext
 PadZoneDone
         rts
-PadSteps        .byte 11,17,27,33,40
+PadSteps        .byte 11,20,30,33,40

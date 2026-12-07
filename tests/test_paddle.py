@@ -4,7 +4,7 @@ from util import S_MENU, S_PICK, S_SOW, ram_board
 from vcs import VCS
 
 # charge time in scanlines that points at each column, left to right
-AT = (175, 132, 107, 80, 57, 20)
+AT = (175, 132, 107, 87, 57, 20)
 
 
 def paddled(board=None, turn=0, two=False):
@@ -47,6 +47,19 @@ class Paddle(unittest.TestCase):
             v.run(2)
             seen.add(v.cursor())
         self.assertEqual(len(seen), 1, seen)
+
+    def test_a_wandering_reading_never_flickers_anywhere_on_the_knob(self):
+        v = paddled()
+        bad = []
+        for centre in range(36, 146):       # every boundary lies in here
+            seen = []
+            for lines in (centre - 3, centre + 3) * 4:
+                v.paddle[0] = lines
+                v.run(2)
+                seen.append(v.cursor())
+            if len(set(seen[2:])) > 1:
+                bad.append(centre)
+        self.assertEqual(bad, [])
 
     def test_button_sows_and_is_not_joystick_right(self):
         v = paddled()

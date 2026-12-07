@@ -51,6 +51,12 @@ class Menu(unittest.TestCase):
             self.assertEqual(ram_board(v), board_of(STONES[n >> 3]), n)
             self.assertEqual((v.cursor(), v.store(6)[0], v.store(13)[0]), (0, 0, 0), n)
 
+    def test_reset_starts_the_shown_game_from_the_menu(self):
+        v = menu()
+        v.press('select')
+        v.press('reset')
+        self.assertEqual((v.peek('state'), v.peek('game'), ram_board(v)), (S_PICK, 1, board_of(4)))
+
     def test_held_fire_does_not_sow(self):
         v = menu()
         v.hold('fire')
