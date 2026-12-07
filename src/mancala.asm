@@ -24,6 +24,8 @@ SFX_WIN     = 5
 SFX_LOSE    = 6
 SFX_TIE     = 7
 
+PADDLE_SAMPLES = 51     ; places in the picture that look at the paddle
+
 BLANKNUM = 73           ; a count that draws nothing
 CPU_HUE  = $40          ; red
 YOUR_HUE = $C0          ; green
@@ -54,6 +56,8 @@ rand16  ds 1
 aiidx   ds 1            ; computer: pit being looked at, best so far and its score
 aibest  ds 1
 aiscore ds 1
+padcnt  ds 1            ; paddle samples still uncharged in the last picture
+padsel  ds 1            ; which paddle is being read, 0 or 1
 ; ---- the picture: written by Show, read by the screen routine
 disp    ds 12           ; counts, top row left to right then bottom row
 dstore  ds 2            ; top and bottom store
@@ -114,7 +118,7 @@ Clear   dex
         sta NUSIZ1
 
 Frame
-        lda #2
+        lda #$82                ; bit 7: hold the paddle capacitors empty until the picture
         sta VBLANK
         sta VSYNC
         sta WSYNC
@@ -138,7 +142,7 @@ WaitPic lda INTIM
         bne WaitPic
         sta WSYNC
 
-        lda #2
+        lda #$82
         sta VBLANK
         lda #37
         sta TIM64T

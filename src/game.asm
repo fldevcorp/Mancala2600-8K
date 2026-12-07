@@ -7,6 +7,7 @@ PAD_SELECT = $08
 PAD_RESET  = $10
 
 Logic
+        jsr WhichPaddle
         jsr ReadInput
         lda state
         beq Menu                ; S_MENU = 0
@@ -113,6 +114,7 @@ NewGame
 EnterPick
         lda #S_PICK
         sta state
+        jsr SelectPaddle
         jsr ReadInput           ; a button already down does not count as a press
         jsr FixCursor
         jmp Preview
@@ -130,6 +132,11 @@ RuleTable       .byte 0, R_NOCAP, R_NOEXTRA, R_NOCAP|R_NOEXTRA
 
 ; a person is choosing: left/right moves to the next pit that has stones
 PickStep
+        bit padflags
+        bpl PickStick
+        jsr PaddleCursor
+        jmp PickFire
+PickStick
         lda newpad
         and #PAD_LEFT
         beq PickNotLeft
@@ -223,6 +230,20 @@ ReadInput
 InputOne
         eor #$FF                ; now bit 7 = right, bit 6 = left, high = pushed
         ldy #0
+        bit padflags
+        bpl InputStick
+        lda SWCHA               ; both paddle buttons are on port 1
+        eor #$FF
+        ldx padsel              ; paddle buttons: paddle 0 on the right wire, paddle 1 on the left
+        beq InputPaddle
+        asl
+InputPaddle
+        ldx #$80
+        asl
+        bcc InputNoFire
+        ldx #0
+        beq InputNoLeft         ; X = pressed -> fire below
+InputStick
         asl
         bcc InputNoRight
         ldy #PAD_RIGHT
@@ -280,3 +301,85 @@ RandomStep
         eor rand16
         sta rand16
         rts
+
+; player 2's turn in a two player game reads the second paddle
+SelectPaddle
+        ldx #0
+        lda state
+        beq SelectSet           ; the menu
+        cmp #S_OVER
+        beq SelectSet
+        lda turn
+        beq SelectSet
+        bit SWCHB
+        bpl SelectSet
+        inx
+SelectSet
+        stx padsel
+        rts
+
+; Paddle or joystick? A paddle shows itself by charging part way through the picture. A joystick
+; never charges, and a pad that holds the line high charges at once. Joystick fire, up or down,
+; which no paddle can send, goes back to the joystick.
+WhichPaddle
+        jsr SelectPaddle
+        lda INPT4
+        bpl WhichStick
+        lda SWCHA
+        and #$30
+        cmp #$30
+        bne WhichStick
+        lda padcnt
+        cmp #3
+        bcc WhichDone
+        cmp #PADDLE_SAMPLES
+        bcs WhichDone
+        lda #$80
+        sta padflags
+WhichDone
+        rts
+WhichStick
+        lda #0
+        sta padflags
+        rts
+
+; the knob picks the column; one sample of slack keeps it from flickering between two
+PaddleCursor
+        lda padcnt
+        jsr PadZone
+        cpx cur
+        beq PaddleDone
+        bcc PaddleLeft
+        lda padcnt
+        clc
+        adc #1
+        jsr PadZone
+        cpx cur
+        bcc PaddleDone
+        stx cur
+        rts
+PaddleLeft
+        lda padcnt
+        sec
+        sbc #1
+        jsr PadZone
+        cpx cur
+        bcs PaddleDone
+        stx cur
+PaddleDone
+        rts
+
+; A = samples before it charged -> X = column. A quick charge is the right end.
+PadZone
+        ldx #5
+        ldy #0
+PadZoneNext
+        cmp PadSteps,y
+        bcc PadZoneDone
+        dex
+        iny
+        cpy #5
+        bne PadZoneNext
+PadZoneDone
+        rts
+PadSteps        .byte 11,17,27,33,40
