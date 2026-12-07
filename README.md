@@ -4,7 +4,7 @@
 How to play: `MANUAL.html` (booklet) or `MANUAL.md`.
 Play online: https://javatari.org/?ROM=https://fldevcorp.com/atari/mancala.bin (upload a new
 `bin\mancala.bin` there after changing the game).
- Design and plan: `docs/superpowers/`. Status: `TODO.md`.
+Design and plan: `docs/superpowers/`. Status: `TODO.md`.
 The first version (batari Basic, 4K) is in `..\Mancala`.
 
 ## Build, run, test
