@@ -61,6 +61,7 @@ class Preview(unittest.TestCase):
             board[pit] = 1
             v = util.position(board, turn=side, two=True)
             v.poke('cur', 12 - pit if pit > 6 else pit)
+            v.run(2)
             colors = set()
             for _ in range(16):
                 v.run(1)
