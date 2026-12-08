@@ -10,7 +10,9 @@
 - [x] Two players chosen by game number (33-64), right difficulty hides the hints, up/down jumps
       by 8 on the menu (owner, 2026-12-07)
 - [x] Booklet-style `MANUAL.html` with screenshots and the online play link (2026-12-07)
+- [x] Pushed to the private repo github.com/fldevcorp/Mancala2600-8K (2026-12-07)
 - [ ] Owner play-test
+- [ ] Owner decides: merge `build` into `master`?
 
 ## Later
 - [ ] Avalanche (needs new computer logic and a guard against endless turns)
