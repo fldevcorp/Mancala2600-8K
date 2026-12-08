@@ -11,8 +11,8 @@
       by 8 on the menu (owner, 2026-12-07)
 - [x] Booklet-style `MANUAL.html` with screenshots and the online play link (2026-12-07)
 - [x] Pushed to the private repo github.com/fldevcorp/Mancala2600-8K (2026-12-07)
-- [ ] Owner play-test
-- [ ] Owner decides: merge `build` into `master`?
+- [x] Owner play-test (2026-12-07: "all good")
+- [x] Merged `build` into `master` (2026-12-07)
 
 ## Later
 - [ ] Avalanche (needs new computer logic and a guard against endless turns)
